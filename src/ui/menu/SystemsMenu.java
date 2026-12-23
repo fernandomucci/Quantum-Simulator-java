@@ -48,6 +48,13 @@ public class SystemsMenu
         try
         {
             ComplexMatrices transitionMatrix = readSquareMatrix(sc, "Transition Matrix");
+
+            if (!deterministicSystem.isDeterministic(transitionMatrix))
+            {
+                System.out.println("Error: each column must contain exactly one 1 and the rest 0.");
+                return;
+            }
+
             int size = transitionMatrix.getRows();
 
             System.out.println("Now enter the initial state (size must match the matrix: " + size + ").");

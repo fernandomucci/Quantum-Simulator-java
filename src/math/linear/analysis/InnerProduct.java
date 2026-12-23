@@ -13,6 +13,7 @@ public class InnerProduct implements IInnerProduct
             throw new IllegalArgumentException("the matrice cannot be null.");
         }
 
+        //the matrices has to be in the same dimension 
         if (m1.getRows() != m2.getRows() || m1.getCols() != m2.getCols())
         {
             throw new IllegalArgumentException(
