@@ -13,6 +13,14 @@ public class InnerProduct implements IInnerProduct
             throw new IllegalArgumentException("the matrice cannot be null.");
         }
 
+        if (m1.getRows() != m2.getRows() || m1.getCols() != m2.getCols())
+        {
+            throw new IllegalArgumentException(
+            "Both must have the same size, but got " +
+            m1.getRows() + "x" + m1.getCols() + " and " +
+            m2.getRows() + "x" + m2.getCols() + ".");
+        }
+
          // Tr(A† * B) == sum of conj(A[i][j]) * B[i][j] over every position.
         // This avoids computing the full matrix product just to throw away
         // everything except the diagonal.
