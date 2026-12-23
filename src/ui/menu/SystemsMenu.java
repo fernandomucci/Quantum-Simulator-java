@@ -249,7 +249,7 @@ public class SystemsMenu
 
         int timeStep = readNonNegativeInt(sc, "Enter the number of time steps: ");
 
-        ComplexMatrices finalState = deterministicSystem.multipleStepDynamics(transitionMatrix, timeStep, initialState);
+        ComplexMatrices finalState = quantumSystem.multipleStepDynamics(transitionMatrix, timeStep, initialState);
 
         System.out.println("\n--- RESULT ---");
         System.out.println("State after " + timeStep + " time step(s):");
