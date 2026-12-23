@@ -1,40 +1,79 @@
-Quantum Computing in Java: A Pedagogical Framework ⚛️💻
-This project is a practical, step-by-step implementation of the concepts from the book "Quantum Computing for Computer Science" (by Noson S. Yanofsky and Mirco A. Mannucci).
+# Quantum Simulator in Java
 
-Rather than just solving isolated exercises, the goal of this repository is to apply Software Engineering principles to build a cohesive, Object-Oriented mathematical framework. Ultimately, these foundational layers will serve as the engine for a functional Quantum State Vector Simulator.
+A quantum computing simulator built from scratch in plain Java, with no math libraries. It follows the book *Quantum Computing for Computer Scientists* (Noson S. Yanofsky and Mirco A. Mannucci), turning each programming drill into a piece of the simulator.
 
-🗺️ Project Roadmap
-This project is continuously evolving as I progress through the book's chapters. Here is the current status:
+It currently covers chapters 1 to 3: complex numbers, complex linear algebra, and the step from classical to quantum systems. Quantum gates, circuits and algorithms come next.
 
-[x] Phase 1: The Math Engine (Complex Numbers) - Fundamental operations (Addition, Subtraction, Multiplication, Division).
+## Example: the double-slit experiment
 
-Geometric conversions (Modulus, Conjugate, Polar/Cartesian representations).
+A photon passes through two slits and can reach five targets. Two paths lead to target 2, and their amplitudes cancel out:
 
-Custom parser for trigonometric inputs (e.g., pi/3).
+```
+Interference analysis:
+Target [2]: destructive interference (classical 0.33 -> quantum 0.00)
+```
 
-[x] Phase 2: Complex Vectors (State Vectors) - Object-oriented structure using composition to represent multiple quantum states (Qubits).
+A classical bullet would hit that target 33% of the time. The photon never does. To see it, choose `[1] Binary Option`, then `[9] Quantum Multi-Slit Experiment`.
 
-[x] Phase 3: Complex Matrices & Tensor Products
+## Features
 
-[ ] Phase 4: Quantum Gates (Pauli, Hadamard, CNOT, etc.) - Next Step
+**Complex numbers**
+- Addition, subtraction, multiplication, division, modulus and conjugate
+- Conversion between Cartesian and polar forms
+- Input as expressions: `2+3i`, `1/sqrt(2)`, `(-1+i)/sqrt(6)`
 
-[ ] Phase 5: Simulating Quantum Algorithms
+**Linear algebra**
+- Vector and matrix operations, transpose, conjugate, adjoint (dagger) and trace
+- Inner product, norm, distance, angle, orthogonality and orthonormality
+- Hermitian and unitary checks
+- Tensor product
 
-🧮 Current Module: The Complex Math Engine & Testing Environment
-Currently, the mathematical foundation is fully operational. It features an interactive terminal interface (ComplexCalculator) that serves as a testing ground for the underlying math engine.
+**Systems**
+- Deterministic: marbles moving on a graph
+- Probabilistic: stochastic matrices and the multi-slit experiment with bullets
+- Quantum: unitary evolution, measurement probabilities and the multi-slit experiment with interference detection
 
-🏗️ Core Architecture
-The system is designed with a clean, modular Object-Oriented approach, prioritizing performance and encapsulation:
+## Running
 
-ComplexNumber: The core mathematical engine. An immutable class handling all pure arithmetic and geometric math without any UI bottlenecks.
+Requires JDK 17 or newer.
 
-ComplexVector: A composition-based data structure designed to represent state vectors (e.g., Qubits) for quantum simulations.
+```bash
+git clone https://github.com/fernandomucci/Quantum-Simulator-java.git
+cd Quantum-Simulator-java
+javac -d out -encoding UTF-8 -sourcepath src src/ui/ComplexCalculator.java
+java -cp out ui.ComplexCalculator
+```
 
-ComplexCalculator: The interactive terminal interface that parses user input and bridges it to the engine.
+## Project structure
 
-🚀 Features of the Testing Environment
-Robust Parsing: Handles text expressions, extracts numerical values, and manages algebraic exceptions (such as division by zero).
+```
+src/
+├── math/
+│   ├── core/        complex numbers
+│   ├── linear/      vectors, matrices, inner product, tensor product
+│   └── systems/     deterministic, probabilistic and quantum systems
+└── ui/
+    ├── input/       expression parser and input validation
+    └── menu/        terminal menus
+```
 
-Custom Pi Parser: A custom syntax analyzer capable of interpreting natural trigonometric user inputs, such as pi/3, -pi/2, or 2pi/3, converting them directly into radians.
+The `math` package does not read input or print anything, so it can be reused behind another interface.
 
-Smart Formatting: Visual representation of square roots for better readability (e.g., printing √2 instead of 1.4142...).
+## Roadmap
+
+- [x] Chapter 1: complex numbers
+- [x] Chapter 2: complex vector spaces
+- [x] Chapter 3: from classical to quantum systems
+- [ ] Chapter 4: observables, measurement and dynamics
+- [ ] Chapter 5: qubits, quantum gates and circuits
+- [ ] Chapter 6: quantum algorithms (Deutsch, Deutsch-Jozsa, Grover)
+- [ ] Web interface that shows the matrices behind each step of a circuit
+- [ ] Ising model simulation
+
+## Reference
+
+Yanofsky, N. S., and Mannucci, M. A. *Quantum Computing for Computer Scientists*. Cambridge University Press, 2008.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
