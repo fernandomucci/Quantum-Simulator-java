@@ -102,14 +102,18 @@ public class ComplexNumber
    @Override
     public String toString()
     {
-        String realStr = isWholeNumber(this.real) ? String.format("%d", (long) this.real) : String.format("%.2f", this.real);
-        String imagStr = isWholeNumber(Math.abs(this.imag)) ? String.format("%d", (long) Math.abs(this.imag)) : String.format("%.2f", Math.abs(this.imag));
+        // Hides floating point residue (display only, the stored value is untouched)
+        double re = Math.abs(this.real) < 1e-10 ? 0 : this.real;
+        double im = Math.abs(this.imag) < 1e-10 ? 0 : this.imag;
 
-        if (this.real == 0 && this.imag == 0) return "0";
-        if (this.real == 0) return (this.imag < 0 ? "-" : "") + imagStr + "i";
-        if (this.imag == 0) return realStr;
+        String realStr = isWholeNumber(re) ? String.format("%d", (long) re) : String.format("%.2f", re);
+        String imagStr = isWholeNumber(Math.abs(im)) ? String.format("%d", (long) Math.abs(im)) : String.format("%.2f", Math.abs(im));
 
-        String sign = (this.imag > 0) ? " + " : " - ";
+        if (re == 0 && im == 0) return "0";
+        if (re == 0) return (im < 0 ? "-" : "") + imagStr + "i";
+        if (im == 0) return realStr;
+
+        String sign = (im > 0) ? " + " : " - ";
         return realStr + sign + imagStr + "i";
     }
 }

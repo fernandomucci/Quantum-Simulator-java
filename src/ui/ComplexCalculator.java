@@ -1,5 +1,6 @@
 package ui;
 
+import java.util.Locale;
 import java.util.Scanner;
 import ui.menu.BinaryMenu;
 import ui.menu.MatrixMenu;
@@ -16,6 +17,8 @@ public class ComplexCalculator
 {
     public static void main(String[] args)
     {
+        Locale.setDefault(Locale.US);;
+
         Scanner sc = new Scanner(System.in);
         int choice = -1;
 

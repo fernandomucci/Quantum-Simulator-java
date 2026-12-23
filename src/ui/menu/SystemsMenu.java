@@ -203,6 +203,14 @@ public class SystemsMenu
             System.out.println(squaredMatrix);
             System.out.println("Resulting state vector (photon starts at the flashlight):");
             System.out.println(finalState);
+
+            double total = probabilities.total(finalState);
+            System.out.printf("Total probability: %.2f%%%n", total * 100);
+            if (Math.abs(total - 1.0) > 1e-9)
+            {
+                System.out.println("Warning: these amplitudes do not form a unitary system.");
+            }
+
             String interference = quantumSlitsExperiment.whereInterference(transitionMatrix, numSlits);
             System.out.println("\nInterference analysis:");
             System.out.println(interference.isEmpty() ? "No interference found." : interference);

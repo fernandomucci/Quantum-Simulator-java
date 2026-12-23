@@ -1,10 +1,9 @@
 package ui.menu;
 
-import static ui.input.ComplexParser.parseComplex;
-import static ui.input.ComplexParser.parsePolar;
-
 import java.util.Scanner;
 import math.core.ComplexNumber;
+import static ui.input.ComplexParser.parseComplex;
+import static ui.input.ComplexParser.parsePolar;
 
 /**
  * Menu for operations on a single complex number (modulus, conjugate,
@@ -92,7 +91,7 @@ public class UnaryMenu
         double square = value * value;
         long integer = (long) Math.round(square);
 
-        if (Math.abs(square - integer) < 0.0001)
+        if ((integer != 0 || value == 0) && Math.abs(square - integer) < 0.0001)
         {
             double root = Math.sqrt(square);
             if (Math.abs(root - Math.round(root)) < 0.0001)
